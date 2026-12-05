@@ -348,6 +348,7 @@ type Config struct {
 
 	// MCP
 	EnableMCPServer     bool
+	MCPReadOnly         bool
 	MCPAllowedRemoteIPs []*core.IPPattern
 
 	// Database
@@ -757,6 +758,7 @@ func loadMCPServerConfiguration(config *Config, configFile *ini.File, sectionNam
 	var err error
 
 	config.EnableMCPServer = getConfigItemBoolValue(configFile, sectionName, "enable_mcp", false)
+	config.MCPReadOnly = getConfigItemBoolValue(configFile, sectionName, "read_only", true)
 	config.MCPAllowedRemoteIPs, err = getIPPatterns(configFile, sectionName, "mcp_allowed_remote_ips", "")
 
 	if err != nil {

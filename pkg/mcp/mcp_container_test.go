@@ -96,3 +96,22 @@ func TestMCPContainerHandleTool_InvalidContext(t *testing.T) {
 		assert.Equal(t, errs.ErrMCPToolNotEnabled, err)
 	}
 }
+
+func TestMCPReadOnlyRejectsWriteTools(t *testing.T) {
+	initializeMCPContainerTest(t)
+	if err := InitializeMCPHandlers(&settings.Config{MCPReadOnly: true}); err != nil {
+		t.Fatal(err)
+	}
+
+	assert.NotEmpty(t, Container.GetMCPTools())
+	for _, tool := range Container.GetMCPTools() {
+		assert.True(t, tool.Annotations.ReadOnlyHint, tool.Name)
+	}
+
+	ctx := &core.WebContext{Context: &gin.Context{}}
+	for _, name := range []string{"add_transaction", "delete_transaction"} {
+		result, err := Container.HandleTool(ctx, &MCPCallToolRequest{Name: name}, nil, nil, nil)
+		assert.Nil(t, result)
+		assert.Equal(t, errs.ErrApiNotFound, err)
+	}
+}

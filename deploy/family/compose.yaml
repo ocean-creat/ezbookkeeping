@@ -1,0 +1,25 @@
+services:
+  ledger:
+    build:
+      context: ../..
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      TZ: Asia/Shanghai
+      EBK_SERVER_ROOT_URL: ${FAMILY_LEDGER_URL:?Set the ledger base URL including its trailing slash}
+      EBK_SECURITY_SECRET_KEY: ${FAMILY_LEDGER_SECRET:?Set a persistent randomly generated secret}
+      EBK_USER_ENABLE_REGISTER: "false"
+      EBK_MCP_ENABLE_MCP: ${FAMILY_LEDGER_MCP:-false}
+      EBK_MCP_READ_ONLY: "true"
+    volumes:
+      - ledger-data:/ezbookkeeping/data
+      - ledger-storage:/ezbookkeeping/storage
+
+volumes:
+  ledger-data:
+    external: true
+    name: ${FAMILY_LEDGER_DATA_VOLUME:-ezbookkeeping-family-data}
+  ledger-storage:
+    external: true
+    name: ${FAMILY_LEDGER_STORAGE_VOLUME:-ezbookkeeping-family-storage}

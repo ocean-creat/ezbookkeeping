@@ -79,8 +79,10 @@ func InitializeMCPHandlers(config *settings.Config) error {
 	registerMCPTextContentToolHandler(container, MCPQueryAllTransactionTagsToolHandler)
 	registerMCPTextContentToolHandler(container, MCPQueryLatestExchangeRatesToolHandler)
 	registerMCPTextContentToolHandler(container, MCPQueryTransactionsToolHandler)
-	registerMCPTextContentToolHandler(container, MCPAddTransactionToolHandler)
-	registerMCPTextContentToolHandler(container, MCPDeleteTransactionToolHandler)
+	if !config.MCPReadOnly {
+		registerMCPTextContentToolHandler(container, MCPAddTransactionToolHandler)
+		registerMCPTextContentToolHandler(container, MCPDeleteTransactionToolHandler)
+	}
 
 	Container = container
 	return nil
