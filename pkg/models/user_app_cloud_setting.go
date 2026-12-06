@@ -13,8 +13,10 @@ const (
 	USER_APPLICATION_CLOUD_SETTING_TYPE_STRING_BOOLEAN_MAP UserApplicationCloudSettingType = "string_boolean_map"
 )
 
+const FamilySavingsGoalSettingKey = "familySavingsGoal"
+
 var ALL_ALLOWED_CLOUD_SYNC_APP_SETTING_KEY_TYPES = map[string]UserApplicationCloudSettingType{
-	"familySavingsGoal": USER_APPLICATION_CLOUD_SETTING_TYPE_STRING,
+	FamilySavingsGoalSettingKey: USER_APPLICATION_CLOUD_SETTING_TYPE_STRING,
 	// General Settings
 	"showAccountBalance":          USER_APPLICATION_CLOUD_SETTING_TYPE_BOOLEAN,
 	"accountCategoryOrders":       USER_APPLICATION_CLOUD_SETTING_TYPE_STRING,

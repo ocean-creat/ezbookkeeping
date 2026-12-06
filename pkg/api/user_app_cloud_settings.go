@@ -120,10 +120,10 @@ func (a *UserApplicationCloudSettingsApi) ApplicationSettingsUpdateHandler(c *co
 			for _, setting := range userAppCloudSettingUpdateReq.Settings {
 				cloudSetting, exists := oldApplicationCloudSettingsMap[setting.SettingKey]
 
-				if !exists {
+				if !exists && setting.SettingKey != models.FamilySavingsGoalSettingKey {
 					needUpdate = false
 					log.Infof(c, "[user_app_cloud_settings.ApplicationSettingsUpdateHandler] user application cloud setting key \"%s\" is not set to sync (try count %d)", setting.SettingKey, i+1)
-				} else if cloudSetting.SettingValue == setting.SettingValue {
+				} else if exists && cloudSetting.SettingValue == setting.SettingValue {
 					needUpdate = false
 					log.Infof(c, "[user_app_cloud_settings.ApplicationSettingsUpdateHandler] user application cloud setting key \"%s\" value \"%s\" is not changed, no need to update (try count %d)", setting.SettingKey, setting.SettingValue, i+1)
 				}
@@ -147,8 +147,16 @@ func (a *UserApplicationCloudSettingsApi) ApplicationSettingsUpdateHandler(c *co
 			}
 		}
 
+		if userAppCloudSettingUpdateReq.FullUpdate {
+			if goal, exists := oldApplicationCloudSettingsMap[models.FamilySavingsGoalSettingKey]; exists {
+				newApplicationCloudSettingsMap[goal.SettingKey] = goal
+			}
+		}
+
 		for _, setting := range userAppCloudSettingUpdateReq.Settings {
-			newApplicationCloudSettingsMap[setting.SettingKey] = setting
+			if !userAppCloudSettingUpdateReq.FullUpdate || setting.SettingKey != models.FamilySavingsGoalSettingKey {
+				newApplicationCloudSettingsMap[setting.SettingKey] = setting
+			}
 		}
 
 		for settingKey, setting := range newApplicationCloudSettingsMap {
