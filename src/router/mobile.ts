@@ -165,6 +165,11 @@ const routes: Router.RouteParameters[] = [
         beforeEnter: [checkLogin]
     },
     {
+        path: '/transaction/family-bill-import',
+        asyncComponent: () => import('@/views/mobile/transactions/FamilyBillImportPage.vue').then(module => module.default),
+        beforeEnter: [checkLogin]
+    },
+    {
         path: '/transaction/filter/amount',
         async: asyncResolve(TransactionAmountFilterPage),
         beforeEnter: [checkLogin]
@@ -207,6 +212,11 @@ const routes: Router.RouteParameters[] = [
     {
         path: '/account/move_all_transactions',
         async: asyncResolve(AccountMoveAllTransactionsPage),
+        beforeEnter: [checkLogin]
+    },
+    {
+        path: '/statistic/family-summary',
+        asyncComponent: () => import('@/views/mobile/statistics/FamilySummaryPage.vue').then(module => module.default),
         beforeEnter: [checkLogin]
     },
     {

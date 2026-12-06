@@ -17,6 +17,29 @@ const SRC_DIR = resolve(__dirname, './src');
 const PUBLIC_DIR = resolve(__dirname, './public');
 const BUILD_DIR = resolve(__dirname, './dist',);
 
+function familyBillLanguageAssets(): Plugin {
+    const files = ['chi_sim', 'eng'].map(language => {
+        const file = `${language}.traineddata.gz`;
+        return { file, path: resolve(__dirname, `node_modules/@tesseract.js-data/${language}/4.0.0_best_int/${file}`) };
+    });
+    return {
+        name: 'family-bill-language-assets',
+        configureServer(server) {
+            server.middlewares.use('/js/ocr', (req, res, next) => {
+                const asset = files.find(asset => req.url === '/' + asset.file);
+                if (!asset) return next();
+                res.setHeader('Content-Type', 'application/octet-stream');
+                fs.createReadStream(asset.path).pipe(res);
+            });
+        },
+        generateBundle() {
+            for (const asset of files) {
+                this.emitFile({ type: 'asset', fileName: 'js/ocr/' + asset.file, source: fs.readFileSync(asset.path) });
+            }
+        }
+    };
+}
+
 function minifyWorkerWithTerser(): Plugin {
     const minifyOptionsHash = `terser-${packageFile.devDependencies.terser}-compress-mangle-no-comments`;
 
@@ -120,6 +143,7 @@ export default defineConfig(() => {
             __EZBOOKKEEPING_THIRD_PARTY_LICENSES__: JSON.stringify(thirdPartyLicenseFile)
         },
         plugins: [
+            familyBillLanguageAssets(),
             vue({
                 template: {
                     compilerOptions: {
@@ -254,7 +278,7 @@ export default defineConfig(() => {
                 },
                 output: {
                     assetFileNames: assetInfo => {
-                        const fileExt = assetInfo.names[0]?.split('.')[1];
+                        const fileExt = assetInfo.names[0]?.split('.').at(-1);
 
                         if (!fileExt) {
                             throw new Error('Invalid asset file name.');

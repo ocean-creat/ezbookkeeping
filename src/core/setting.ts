@@ -35,6 +35,7 @@ export interface BaseApplicationSetting {
 export interface ApplicationSettings extends BaseApplicationSetting {
     // Debug Settings
     debug: boolean;
+    familySavingsGoal: string;
     // General Settings
     theme: string;
     fontSize: number;
@@ -141,6 +142,7 @@ export interface WebAuthnConfig {
 }
 
 export const ALL_ALLOWED_CLOUD_SYNC_APP_SETTING_KEY_TYPES: Record<string, UserApplicationCloudSettingType> = {
+    'familySavingsGoal': UserApplicationCloudSettingType.String,
     // General Settings
     'showAccountBalance': UserApplicationCloudSettingType.Boolean,
     'accountCategoryOrders': UserApplicationCloudSettingType.String,
@@ -211,6 +213,7 @@ export const ALL_ALLOWED_CLOUD_SYNC_APP_SETTING_KEY_TYPES: Record<string, UserAp
 export const DEFAULT_APPLICATION_SETTINGS: ApplicationSettings = {
     // Debug Settings
     debug: false,
+    familySavingsGoal: '',
     // General Settings
     theme: 'auto',
     fontSize: 1,

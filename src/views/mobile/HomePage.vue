@@ -2,6 +2,10 @@
     <f7-page ptr @ptr:refresh="reload" @page:afterin="onPageAfterIn">
         <f7-navbar>
             <f7-nav-title :title="tt('global.app.title')"></f7-nav-title>
+            <f7-nav-right>
+                <f7-link href="/statistic/family-summary">家庭统计</f7-link>
+                <f7-link href="/transaction/family-bill-import">截图记账</f7-link>
+            </f7-nav-right>
         </f7-navbar>
 
         <overview-dashboard :layout="layout" :loading="loading" @navigate="onNavigate" />
